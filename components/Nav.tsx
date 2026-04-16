@@ -3,10 +3,13 @@
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export const Nav = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -26,9 +29,9 @@ export const Nav = () => {
         }`}
       >
         <div className="max-w-[1400px] mx-auto px-6 md:px-12 flex items-center justify-between">
-          <div
-            className="flex items-center gap-1 cursor-pointer"
-            onClick={() => window.scrollTo(0, 0)}
+          <Link
+            href="/"
+            className="flex items-center gap-1 cursor-pointer hover:opacity-80 transition-opacity"
           >
             <span className="font-sans font-bold text-2xl tracking-tighter">
               LUX
@@ -37,22 +40,39 @@ export const Nav = () => {
             <span className="font-sans font-bold text-2xl tracking-tighter">
               A
             </span>
-          </div>
+          </Link>
 
           <nav className="hidden md:flex items-center gap-8 font-medium text-[14px] text-text-primary">
-            {["Services", "Work", "About", "Principles", "Contact"].map(
-              (item) => (
-                <div key={item} className="relative group cursor-pointer">
+            {[
+              { label: "Services", href: "/#services", isAnchor: true },
+              { label: "Work", href: "/case-studies", isAnchor: false },
+              { label: "About", href: "/about", isAnchor: false },
+              { label: "Metrics", href: "/metrics", isAnchor: false },
+              { label: "Contact", href: "/#contact", isAnchor: true },
+            ].map((item) => (
+              <div key={item.label} className="relative group cursor-pointer">
+                {item.isAnchor ? (
                   <a
-                    href={`#${item.toLowerCase()}`}
+                    href={item.href}
                     className="hover:text-text-primary text-text-secondary transition-colors"
                   >
-                    {item}
+                    {item.label}
                   </a>
-                  <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-primary-accent opacity-0 group-hover:opacity-100 transition-opacity" />
-                </div>
-              ),
-            )}
+                ) : (
+                  <Link
+                    href={item.href}
+                    className={`transition-colors ${
+                      pathname === item.href
+                        ? "text-text-primary"
+                        : "text-text-secondary hover:text-text-primary"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                )}
+                <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-primary-accent opacity-0 group-hover:opacity-100 transition-opacity" />
+              </div>
+            ))}
           </nav>
 
           <div className="hidden md:block">
@@ -98,18 +118,33 @@ export const Nav = () => {
             </div>
 
             <nav className="flex flex-col gap-8 text-2xl font-semibold">
-              {["Services", "Work", "About", "Principles", "Contact"].map(
-                (item) => (
-                  <a
-                    key={item}
-                    href={`#${item.toLowerCase()}`}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="hover:text-primary-accent transition-colors"
-                  >
-                    {item}
-                  </a>
-                ),
-              )}
+              {[
+                { label: "Services", href: "/#services", isAnchor: true },
+                { label: "Work", href: "/case-studies", isAnchor: false },
+                { label: "About", href: "/about", isAnchor: false },
+                { label: "Metrics", href: "/metrics", isAnchor: false },
+                { label: "Contact", href: "/#contact", isAnchor: true },
+              ].map((item) => (
+                <div key={item.label}>
+                  {item.isAnchor ? (
+                    <a
+                      href={item.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="hover:text-primary-accent transition-colors"
+                    >
+                      {item.label}
+                    </a>
+                  ) : (
+                    <Link
+                      href={item.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="hover:text-primary-accent transition-colors"
+                    >
+                      {item.label}
+                    </Link>
+                  )}
+                </div>
+              ))}
             </nav>
           </motion.div>
         )}

@@ -12,6 +12,7 @@ import { WorkSection } from "../components/sections/WorkSection";
 import { AboutSection } from "../components/sections/AboutSection";
 import { PrinciplesSection } from "../components/sections/PrinciplesSection";
 import { ContactSection } from "../components/sections/ContactSection";
+import { SocialProofSection } from "../components/sections/SocialProofSection";
 
 export default function Page() {
   return (
@@ -23,6 +24,7 @@ export default function Page() {
       <ServicesSection />
       <ProcessTimelineSection />
       <WorkSection />
+      <SocialProofSection />
       <AboutSection />
       <PrinciplesSection />
       <ContactSection />
